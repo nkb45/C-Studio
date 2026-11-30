@@ -107,7 +107,7 @@ async function compileCpp(
     'g++',
     [
       `-std=${standard}`,
-      '-O2',
+      '-O0',
       '-Wall',
       '-Wextra',
       '-pipe',
