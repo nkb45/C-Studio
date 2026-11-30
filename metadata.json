@@ -1,0 +1,6 @@
+{
+  "name": "C++ Studio",
+  "description": "Competitive programming C++ IDE in the browser powered by Monaco Editor, GCC, and clang-format.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

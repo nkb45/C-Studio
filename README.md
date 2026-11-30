@@ -1,11 +1,57 @@
-<div align="center">
+# C++ Studio
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+競技プログラミング専用のブラウザベース C++ IDE です。Monaco Editor による高速な編集体験と、Express バックエンド上での GCC（C++17 / C++20 / C++23）コンパイル・実行、`clang-format` によるコード整形を備えています。
 
-  <h1>Built with AI Studio</h2>
+## 主な機能
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **コードエディタ (Monaco Editor)**: C++ シンタックスハイライト、コード補完、行番号、ミニマップ切替、括弧自動補完、インデント継承、複数カーソル、検索・置換 (`Ctrl+F` / `Ctrl+H`)、折りたたみ、コメント切替 (`Ctrl+/`)
+- **GCC コンパイル・実行**: C++17 / C++20 / C++23 対応。標準入力・標準出力・標準エラー出力・コンパイルエラー表示、サーバー側の実行時間およびメモリ上限による安全保護
+- **コード整形 (`clang-format`)**: `LLVM` / `Google` / `Chromium` / `Mozilla` / `WebKit` / `Microsoft` / `GNU` スタイルとインデント幅 (2 / 4 / 8) に対応
+- **テストケース管理**: 追加・編集・削除・名前変更、個別実行・一括実行、AC / WA 判定、期待出力と実際出力の差分表示、空白・改行比較モード切替、JSON インポート/エクスポート
+- **自作スニペット管理**: 作成・編集・削除・複製・検索・カテゴリ絞り込み、プレースホルダー (`${1:i}`, `$0`) 対応、Monaco Editor の補完候補への即時連携、JSON インポート/エクスポート
+- **自動保存・テーマ**: ダーク / ライトテーマ、パネルサイズ、コード、テストケース、スニペット、設定を `localStorage` に自動保存。ワークスペース全体の JSON バックアップ・復元に対応
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 必要環境（ローカル実行時）
 
-</div>
+- Node.js 22 以上
+- `g++` (GCC)
+- `clang-format`
+
+## ローカルでの起動方法
+
+1. 依存パッケージをインストールします。
+   ```bash
+   npm install
+   ```
+
+2. 開発サーバーを起動します（Express + Vite ミドルウェア、ポート `3000`）。
+   ```bash
+   npm run dev
+   ```
+
+3. ブラウザで `http://localhost:3000` を開きます。
+
+### 本番ビルドのローカル確認
+
+```bash
+npm run build
+npm start
+```
+
+## 環境変数一覧
+
+| 変数名 | 必須 | デフォルト値 | 説明 |
+| --- | --- | --- | --- |
+| `PORT` | 任意 | `3000` | Express サーバーが待ち受けるポート番号（`0.0.0.0` でバインド） |
+| `NODE_ENV` | 任意 | `development` | `production` を指定するとビルド済みの `dist/` を配信します |
+| `APP_URL` | 任意 | - | ホスティング環境の公開 URL（任意参照用） |
+
+## Render へのデプロイ手順
+
+本プロジェクトには `g++` と `clang-format` を同梱した `Dockerfile` が含まれているため、Render の **Docker Web Service** としてそのままデプロイできます。
+
+1. このリポジトリを GitHub / GitLab にプッシュします。
+2. Render ダッシュボードで **New +** → **Web Service** を選択し、リポジトリを接続します。
+3. **Environment** に **Docker** を選択します（リポジトリ直下の `Dockerfile` が自動検出されます）。
+4. Render が自動で `PORT` 環境変数を注入します（サーバーは `process.env.PORT` と `0.0.0.0` で待ち受けます）。
+5. **Create Web Service** をクリックしてデプロイを実行します。
